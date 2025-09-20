@@ -2,6 +2,17 @@
 
 A Python script to scan Scoop shim files for self-references and cyclic dependencies. It checks the `C:\Users\<YourUser>\scoop\shims` directory (configurable) for `.shim` files that point back to the same directory, identifying potential loops that could cause issues.
 
+## Why this project exists
+
+In certain abnormal situations (possibly due to operational errors or other exceptions), shortcut circular reference issues may occur. This script is designed to help users troubleshoot these problems by detecting circular references in Scoop shim files that could lead to infinite loops or command execution failures.
+
+When a `.shim` file points to another shim file that also points back to it, a circular dependency is formed. This situation can arise due to:
+- Manual editing of shim files with incorrect configurations
+- Abnormalities during Scoop updates or installations
+- Improper modifications by third-party tools
+
+This script helps users automatically detect and identify these potential circular reference issues, scanning all `.shim` files in the `scoop\shims` directory to find both direct self-references and circular references, presenting them in an intuitive way for quick problem identification and resolution.
+
 ## Features
 - Scans all `.shim` files in the specified directory.
 - Detects direct self-references (e.g., a shim pointing to itself).
